@@ -18,3 +18,7 @@ Get the latest **installer** and the **user guide (PDF)** from the [Releases pag
 3. Start DCS in the F-15E — the SIT page appears on the cockpit MFD.
 
 Full operating instructions are in the user guide (PDF on the Releases page).
+
+## Community & support
+
+Questions, bug reports, or feedback? Join the [Discord](https://discord.gg/dZYuVdjtD).
