@@ -29,7 +29,7 @@ The Modern F-15E datalink builds your situational-awareness (SIT) picture from t
 
 ### Donors (require DCS Exports)
 
-> ⚠️ **Donors only contribute when DCS Exports are enabled** — the normal case on most servers. On servers that disable exports, the donor picture below is unavailable. 
+> ⚠️ **Donors only contribute when DCS Exports are enabled** — the normal case on most servers. On servers that disable exports, the donor picture below is unavailable.
 
 A **donor** is a friendly sensor whose coverage reveals enemy contacts on your SIT. Each donor type reveals contacts out to a characteristic range, and every donor is also limited by line of sight — a low or on-the-deck target hidden behind the horizon won't appear even when it's inside the range.
 
@@ -42,30 +42,32 @@ A **donor** is a friendly sensor whose coverage reveals enemy contacts on your S
 
 **Ground early-warning**
 
-| Donor | Range |
+| Donor | Reach\* |
 |---|---|
-| EWR radar | **200 nm** |
-| FPS-117 | **150 nm** |
+| EWR radar | ~40–200 nm |
+| FPS-117 | ~40–150 nm |
 
 **Ships**
 
-| Donor | Range |
+| Donor | Reach\* |
 |---|---|
-| Ticonderoga | 150 nm |
-| Arleigh Burke · CVN carriers · Stennis | 125 nm |
-| Forrestal · Tarawa | 100 nm |
-| Perry | 75 nm |
+| Ticonderoga | ~40–150 nm |
+| Arleigh Burke · CVN carriers · Stennis | ~40–125 nm |
+| Forrestal · Tarawa | ~40–100 nm |
+| Perry | ~40–75 nm |
 
 **SAM systems**
 
-| Donor | Range |
+| Donor | Reach\* |
 |---|---|
-| Patriot | 125 nm |
-| Hawk | 75 nm |
-| IRIS-T | 75 nm |
-| NASAMS | 50 nm |
+| Patriot | ~40–125 nm |
+| Hawk | ~40–75 nm |
+| IRIS-T | ~40–75 nm |
+| NASAMS | ~40–50 nm |
 
-**JTAC:** 10 nm (ground contacts).
+**JTAC:** ~10 nm (ground contacts).
+
+> \* **Reach depends on the target's altitude** (the radar horizon). The **low** figure is roughly what a ground/naval radar gets against a target on the deck; the **high** figure is its design range against a high-altitude target. See **How coverage is computed → Why a ground radar can't see everything**, below.
 
 Friendly fighters outside your flight can also contribute their radar picture — the four nearest to you at any moment.
 
@@ -77,14 +79,30 @@ Friendly fighters outside your flight can also contribute their radar picture �
 
 - **Delayed sweeps.** A real antenna doesn't refresh every contact instantly — it only revisits a contact as it sweeps around. Donor contacts update on that cadence: roughly every **6–10 seconds** for AWACS, EWR, and ships, and every **3–5 seconds** for SAM radars. Between sweeps the contact **coasts** — it keeps moving along its last-known heading and speed instead of freezing — so the symbol you see is the donor's last look, dead-reckoned forward to now. (Anything your **own** radar is painting is always shown live, with no delay.)
 
+#### Why a ground radar can't see everything
+
+A real long-range early-warning radar is *designed* to reach far — an AN/FPS-117 or TPS-77 is a 200–250 nm-class radar, and the big VHF surveillance radars (Nebo, P-14) are quoted at 300 nm+ against large, high-flying targets. The mod caps an EWR at its **200 nm design range**, and then the radar horizon reduces that further for anything not up high — because raw power doesn't beat the curve of the Earth. From the EWR's ~100 ft antenna, the *effective* reach (the smaller of the 200 nm range and the horizon) works out to roughly:
+
+| Target altitude | Effective EWR reach |
+|---|---|
+| 30,000 ft and up | **~200 nm** (the full range cap — horizon is even farther) |
+| 20,000 ft | ~185 nm |
+| 10,000 ft | ~135 nm |
+| 5,000 ft | ~100 nm |
+| 500 ft (on the deck) | ~40 nm |
+
+So an EWR only reaches its full 200 nm against high flyers; a low mover isn't seen much past **~40–100 nm** — it's below the horizon until it climbs or closes in.
+
+**Every ground donor works this way.** EWR, SAM radars, and ships are each capped by their own antenna height — masts sit low (~60–100 ft), so a high-altitude raid is picked up far out while a low ingress stays invisible until it's close. That's the whole point of the coverage model: donor ranges are the *ceiling*, and the radar horizon is what you'll actually get.
+
 ### Fighter-to-Fighter — your flight's shared picture (JTIDS)
 
-With **JTIDS turned on**, your F-15E continuously **reads (scrapes) your own radar picture** — every contact your radar is painting, plus your designated target — and shares it with your flight.  (This does NOT use any export data or form of data from any hook/lua script!)
+With **JTIDS turned on**, your F-15E continuously **reads (scrapes) your own radar picture** — every contact your radar is painting, plus your designated target — and shares it with your flight.
 
-It does this over **DCS's own network layer**: your jet sends its picture as datalink messages **only to the other members of your flight — up to four F-15Es** — and only to flightmates on your coalition who are also running the mod.
+It does this over **DCS's own network layer**: your jet sends its picture as datalink messages **only to the other members of your flight — up to four F-15Es** — and only to flight members on your coalition who are also running the mod. 
 
 **What it shares.** The messages carry your **radar contacts** — the tracks your radar is holding — your **lock line** (the line from your jet to your designated air target), and your **TGP designations** — the ground points your targeting pod has designated. Each flight member's tracks, lock lines, and designations then appear on your SIT, and yours on theirs.   Targets IFF and NCTR must be run locally to transmit that as well.  It can hold it in a short memory but if contact drops requires it to be IFF/NCTR.  Recommend using the AAI/EID - PDT setting for best results.
 
-**How much data.** Very little. Each update is a small text message — roughly **1–2 KB** — sent a few times a second, so on the order of **10–20 KB/s to each flightmate** (it scales with the size of your flight). It's a lightweight datalink message, not a video or screen share, so it's negligible next to DCS's own network traffic.
+**How much data.** Very little. Each update is a small text message — roughly **1–2 KB** — sent a few times a second, so on the order of **10–20 KB/s to each flight member** (it scales with the size of your flight). It's a lightweight datalink message, not a video or screen share, so it's negligible next to DCS's own network traffic.
 
 The result is one combined picture: everyone in the four-ship sees each other's contacts and locks on their SIT. And because it rides DCS's own networking rather than exports, the fighter-to-fighter datalink **works even on locked / export-disabled servers**, where donors do not.
