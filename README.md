@@ -45,7 +45,6 @@ A **donor** is a friendly sensor whose coverage reveals enemy contacts on your S
 | Donor | Reach\* |
 |---|---|
 | EWR radar | ~40–200 nm |
-| FPS-117 | ~40–150 nm |
 
 **Ships**
 
