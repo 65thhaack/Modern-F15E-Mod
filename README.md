@@ -49,21 +49,11 @@ A **donor** is a friendly sensor whose coverage reveals enemy contacts on your S
 
 **Ships**
 
-| Donor | Reach\* |
-|---|---|
-| Ticonderoga | ~40–150 nm |
-| Arleigh Burke · CVN carriers · Stennis | ~40–125 nm |
-| Forrestal · Tarawa | ~40–100 nm |
-| Perry | ~40–75 nm |
+removed as a donor in 1.49.0 
 
 **SAM systems**
 
-| Donor | Reach\* |
-|---|---|
-| Patriot | ~40–125 nm |
-| Hawk | ~40–75 nm |
-| IRIS-T | ~40–75 nm |
-| NASAMS | ~40–50 nm |
+removed as a donor in 1.49.0 
 
 **JTAC:** ~10 nm (ground contacts).
 
