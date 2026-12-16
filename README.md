@@ -21,4 +21,4 @@ Full operating instructions are in the user guide (PDF on the Releases page).
 
 ## Community & support
 
-Questions, bug reports, or feedback? Join the [Discord](https://discord.gg/dZYuVdjtD).
+Questions, bug reports, or feedback? Join the [Discord](https://discord.gg/R42PknGBXT).
